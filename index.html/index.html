@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Capstone Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("images/pexels-arts-1496372.jpg") no-repeat center center fixed;
+      color: #333;
+    }
+
+    header {
+      background: #007BFF;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #007BFF;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      background: #007BFF;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #aiResponse {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f9ff;
+      border-left: 5px solid #007BFF;
+      border-radius: 5px;
+      min-height: 50px;
+      font-style: italic;
+    }
+
+    footer {
+     background: rgb(243, 240, 240);
+      padding: 10px;
+      margin-top: 50px;
+    }
+    #musicBtn {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #007BFF;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+    }
+
+    #musicBtn:hover {
+      background: #0056b3;
+    }
+    #themeBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 90px; /* next to music button */
+      background: #FFD700;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+    }
+    #themeBtn:hover {
+      background: #e6c200;
+    }
+
+    /* 🌞 Light Mode */
+    body.light {
+      color: black;
+      background: url("images/pexels-adrien-olichon-1257089-2823459.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    body.light header,
+    body.light section,
+    body.light footer {
+      background: rgba(255, 255, 255, 0.8);
+      color: black;
+    }
+  </style>
+
+  <!-- Navbar -->
+  <nav class="bg-blue-800 text-white p-4">
+    <div class="container mx-auto flex justify-between">
+      <h1 class="text-xl font-bold">BBIT Capstone Portfolio</h1>
+      <ul class="flex space-x-4">
+        <li><a href="#home" class="hover:underline">Home</a></li>
+        <li><a href="#cv" class="hover:underline">CV</a></li>
+        <li><a href="#autobiography" class="hover:underline">Autobiography</a></li>
+        <li><a href="#videos" class="hover:underline">Videos</a></li>
+        <li><a href="#contact" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="text-center py-16 bg-white shadow">
+    <img src="images/profile 1.jpg" alt="Profile Picture" class="mx-auto rounded-full w-32 h-32 mb-4 shadow-lg">
+    <h2 class="text-3xl font-bold">Welcome to My Portfolio</h2>
+    <p class="mt-2 text-gray-600">I am a BBIT student showcasing my Capstone Project work.</p>
+  </section>
+  <section id="cv" class="py-12 bg-gray-50">
+  <div class="container mx-auto text-center">
+    <h2 class="text-2xl font-bold mb-4">Curriculum Vitae</h2>
+    <p class="mb-6 text-gray-600">Download my CV in different languages:</p>
+    <div class="space-y-2">
+      <a href="images/pexels-andreimike-1271620.jpg" class="text-blue-600 underline">English CV</a><br>
+      <a href="downloadables/cv_kisw.pdf" class="text-blue-600 underline">Kiswahili CV</a><br>
+      <a href="downloadables/cv_indig.pdf" class="text-blue-600 underline">Indigenous Language CV</a>
+    </div>
+  </div>
+</section>
+    <section id="home">
+<button onclick="location.href='spiritualgangster.html'">⬅ Back to Homepage</button>
+    </section>
+    <section id="ai-assistant">
+  <h2>Ask My AI Assistant</h2>
+  <textarea id="userInput" placeholder="Type your question..."></textarea>
+  <button onclick="askAI()">Ask</button>
+  <p id="aiResponse"></p>
+</section>
+
+<script>
+  async function askAI() {
+    let input = document.getElementById("userInput").value;
+
+    // Call your AI backend (needs server or API key)
+    let response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_OPENAI_API_KEY"
+      },
+      body: JSON.stringify({
+        model: "gpt-3.5-turbo",
+        messages: [{ role: "user", content: input }]
+      })
+    });
+
+    let data = await response.json();
+    document.getElementById("aiResponse").innerText =
+      data.choices[0].message.content;
+  }
+</script>
+
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-center p-4 mt-8">
+    <p>&copy; 2025 My Capstone Portfolio | BBIT</p>
+  </footer>
+  <audio id="bg-music" autoplay loop muted>
+  <source src="images/Major_Lazer___MOTi_-_Boom__feat._Ty_Dolla_$ign,_Wizkid,___Kranium__[Official_Lyric_Video](1080p).mp4" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+ <!-- 🎵 Floating Buttons -->
+  <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+
+      if (document.body.classList.contains("light")) {
+        themeBtn.innerHTML = "☀️"; 
+        localStorage.setItem("theme", "light");
+      } else {
+        themeBtn.innerHTML = "🌙"; 
+        localStorage.setItem("theme", "dark");
+      }
+    }
+
+    // 🌍 Load Saved Theme on Page Load
+    window.onload = () => {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "light") {
+        document.body.classList.add("light");
+        themeBtn.innerHTML = "☀️";
+      } else {
+        document.body.classList.remove("light");
+        themeBtn.innerHTML = "🌙";
+      }
+    };
+  </script>
+  
+
+<button onclick="toggleAudio()">🔊 Play / Pause Music</button>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  function toggleAudio() {
+    if (music.paused) {
+      music.muted = false; // unmute
+      music.play();
+    } else {
+      music.pause();
+    }
+  }
+  function toggleTheme() {
+      document.body.classList.toggle("light");
+      if (document.body.classList.contains("light")) {
+        themeBtn.innerHTML = "☀️"; // Light mode
+      } else {
+        themeBtn.innerHTML = "🌙"; // Dark mode
+      }
+  }
+</script>
+
+
+
+</body>
+</html>
